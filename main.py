@@ -1,6 +1,6 @@
 import json,os
 K="id","kind","amount","tags"
-def E(c):return dict(line=q,status="error",code=c)
+def E(c):return dict(line=ln,status="error",code=c)
 def j():
  try:v=json.loads(t,parse_constant=int)
  except:return E("bad_json")
@@ -12,10 +12,9 @@ def j():
  if type(g)!=list or g[8:] or any(type(x)!=str or not x.isascii() or x[16:]or not x for x in g):return E("bad_tags")
  if i in s:return E("duplicate_id")
  s.add(i)
- return dict(line=q,**dict(zip(K,(i,k,int(a),sorted(set(g))))),status="ok")
-i=os.getenv("MAKEFUN_INPUT_DIR")
-o=os.getenv("MAKEFUN_OUTPUT_DIR")
+ return dict(line=ln,**dict(zip(K,(i,k,int(a),sorted(set(g))))),status="ok")
+i,o=map(os.getenv,("MAKEFUN_INPUT_DIR","MAKEFUN_OUTPUT_DIR"))
 n,=os.listdir(i)
 s=set()
 f=open(o+"/"+n[:-2]+"out","w")
-for q,t in enumerate(open(i+"/"+n,"rb"),1):print(json.dumps(j(),separators=(",",":")),file=f)
+for ln,t in enumerate(open(i+"/"+n,"rb"),1):print(json.dumps(j(),separators=(",",":")),file=f)
